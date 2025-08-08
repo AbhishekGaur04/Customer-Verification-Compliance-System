@@ -121,7 +121,7 @@ class PatternAnalyzer:
         
         # Check for high frequency (more than 10 transactions in 24 hours)
         last_24h = datetime.utcnow() - timedelta(hours=24)
-        recent_24h_count = len([t for t in recent_transactions if datetime.fromisoformat(t["timestamp"].replace("Z", "+00:00")) > last_24h])
+        recent_24h_count = len([t for t in recent_transactions if t["timestamp"] > last_24h])
         
         if recent_24h_count > 10:
             flags.append(ComplianceFlag(
