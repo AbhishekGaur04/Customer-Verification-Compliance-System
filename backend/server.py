@@ -225,8 +225,7 @@ class PatternAnalyzer:
         if len(transactions) > 1:
             first_transaction = min(transactions, key=lambda x: x["timestamp"])
             last_transaction = max(transactions, key=lambda x: x["timestamp"])
-            days_active = (datetime.fromisoformat(last_transaction["timestamp"].replace("Z", "+00:00")) - 
-                          datetime.fromisoformat(first_transaction["timestamp"].replace("Z", "+00:00"))).days + 1
+            days_active = (last_transaction["timestamp"] - first_transaction["timestamp"]).days + 1
             frequency = len(transactions) / days_active
         else:
             frequency = 0
