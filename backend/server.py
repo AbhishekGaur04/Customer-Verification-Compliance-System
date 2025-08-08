@@ -166,9 +166,9 @@ class PatternAnalyzer:
         if len(recent_transactions) > 5:
             # Calculate transaction frequency over periods
             week_ago = datetime.utcnow() - timedelta(days=7)
-            this_week_count = len([t for t in recent_transactions if datetime.fromisoformat(t["timestamp"].replace("Z", "+00:00")) > week_ago])
+            this_week_count = len([t for t in recent_transactions if t["timestamp"] > week_ago])
             prev_week_count = len([t for t in recent_transactions if 
-                                 week_ago - timedelta(days=7) < datetime.fromisoformat(t["timestamp"].replace("Z", "+00:00")) <= week_ago])
+                                 week_ago - timedelta(days=7) < t["timestamp"] <= week_ago])
             
             if prev_week_count > 0 and this_week_count > prev_week_count * 2:
                 flags.append(ComplianceFlag(
